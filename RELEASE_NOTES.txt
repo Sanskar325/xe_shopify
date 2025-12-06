@@ -1,0 +1,29 @@
+Xeno FDE - COMPLETE PACKAGE (Maximal)
+====================================
+
+This package contains everything required to run, demo, test, and deploy the Multi-tenant Shopify Ingest & Insights project.
+
+Key files added or updated:
+- 1-backend/: Express backend with Prisma, OAuth, HMAC verification, BullMQ queue, worker.
+- 2-frontend/: React app with Firebase auth and dashboard.
+- docker-compose.yml + docker-compose.override.yml (Postgres, Redis, backend, frontend, worker).
+- tools/generate_hmac.js - compute Shopify HMAC for webhook testing.
+- postman_collection.json - import into Postman for quick endpoint testing.
+- postman_pre_request.js - snippet for computing HMAC inside Postman.
+- demo_run.sh - automates install URL open, enqueues sync, simulates webhook (needs NGROK_URL and tenant id).
+- gh_create_and_push.sh - creates GitHub repo using gh CLI and sets secrets.
+- git_init_and_push.sh - helper to init and push repository.
+- README.md updated with exact commands & instructions.
+- 3-docs/partner_dashboard_prefill.txt - prefilled values template for Shopify Partner Dashboard.
+- 3-docs/obs_demo_checklist.md - OBS recording checklist & recommended scene layout.
+- documentation.pdf
+
+How to start (one-line):
+1) Fill .env or export SHOPIFY_API_KEY/SECRET, start docker-compose with override:
+   docker-compose -f docker-compose.yml -f docker-compose.override.yml up --build
+
+2) Start ngrok: ngrok http 4000 and copy the HTTPS URL into Partner Dashboard and .env BACKEND_URL.
+
+3) Install the app via: <NGROK_URL>/shopify/install?shop=<DEV_STORE> and proceed with demo_run.sh as desired.
+
+This is the FINAL package. No further manual additions are required from me.

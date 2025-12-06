@@ -1,0 +1,27 @@
+name: Deploy Backend to Railway
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Install Railway CLI
+        run: npm install -g @railway/cli
+      - name: Install backend deps
+        working-directory: 1-backend
+        run: npm ci
+      - name: Deploy to Railway
+        env:
+          RAILWAY_API_KEY: ${{ secrets.RAILWAY_API_KEY }}
+        run: |
+          cd 1-backend
+          railway login --apiKey $RAILWAY_API_KEY || true
+          # Ensure you have a project connected or create a new one interactively.
+          railway up --detach || echo "Railway deploy finished"

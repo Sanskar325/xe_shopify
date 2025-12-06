@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "Xeno FDE API Collection",
+    "_postman_id": "xeno-fde-collection",
+    "description": "Endpoints for testing ingestion, queue, webhooks, tenants",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Tenant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"My Dev Shop\", \"shopUrl\": \"your-dev-store.myshopify.com\", \"accessToken\": \"shpat_xxx\"}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/tenants",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "tenants"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Sync Now (ingest products)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4000/ingest/products/:tenantId",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "ingest",
+            "products",
+            ":tenantId"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Enqueue Sync (BullMQ)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4000/queue/sync/:tenantId",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "queue",
+            "sync",
+            ":tenantId"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Webhook Test - Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Shopify-Hmac-Sha256",
+            "value": "{{HMAC_EXAMPLE}}"
+          },
+          {
+            "key": "X-Tenant-Id",
+            "value": "{{TENANT_ID}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\": 12345, \"total_price\": \"99.99\", \"created_at\": \"2025-01-01T00:00:00Z\"}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/webhooks/order",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "webhooks",
+            "order"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id          String    @id @default(uuid())
+  name        String
+  shopUrl     String
+  accessToken String?
+  createdAt   DateTime  @default(now())
+
+  customers Customer[]
+  products  Product[]
+  orders    Order[]
+}
+
+model Customer {
+  id         String   @id @default(uuid())
+  tenantId   String
+  shopifyId  String   @unique
+  email      String?
+  firstName  String?
+  lastName   String?
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId])
+}
+
+model Product {
+  id         String   @id @default(uuid())
+  tenantId   String
+  shopifyId  String   @unique
+  title      String
+  price      Float?
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+  @@index([tenantId])
+}
+
+model Order {
+  id         String   @id @default(uuid())
+  tenantId   String
+  shopifyId  String   @unique
+  totalPrice Float
+  createdAt  DateTime
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+  @@index([tenantId, createdAt])
+}
